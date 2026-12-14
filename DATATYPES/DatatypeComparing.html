@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tricky Comparison and Coercion</title>
+</head>
+
+<body>
+
+    <h1>JavaScript Tricky Comparison and Coercion</h1>
+
+    <!--! EQUALITY OPERATORS -->
+
+    <!--* ==  : Loose Equality (Allows Type Conversion) -->
+    <!--* === : Strict Equality (Checks Value and Data Type) -->
+    <!--* !=  : Loose Inequality -->
+    <!--* !== : Strict Inequality -->
+
+
+    <!--! ARRAY COMPARISON WITH NULL AND UNDEFINED -->
+
+    <script>
+
+        //! 1. ARRAY == NULL / UNDEFINED
+
+        //? 1. [] == null
+
+        // Arrays are converted to primitives during loose equality comparison.
+        // But null is not loosely equal to an empty array.
+
+        console.log([] == null); // false
+
+
+        //? 2. [] === null
+
+        // Different data types: object and null.
+
+        // console.log([] === null); // false
+
+
+        //? 3. [] == undefined
+
+        console.log([] == undefined); // false
+
+
+        //? 4. [] === undefined
+
+        // console.log([] === undefined); // false
+
+
+        //? 5. [] == false
+
+        // [] becomes "" and "" becomes 0.
+        // false becomes 0.
+
+        console.log([] == false); // true
+
+
+        //? 6. [] === false
+
+        // console.log([] === false); // false
+
+
+        //? 7. [] == 0
+
+        // [] becomes "" and then 0.
+
+        console.log([] == 0); // true
+
+
+        //? 8. [] === 0
+
+        // console.log([] === 0); // false
+
+
+        //? 9. [] == ""
+
+        // [] becomes an empty string.
+
+        console.log([] == ""); // true
+
+
+        //? 10. [] === ""
+
+        // console.log([] === ""); // false
+
+
+        //! 2. ARRAY COMPARISON WITH STRING AND NUMBER
+
+        //? 11. [10] == 10
+
+        // [10] becomes "10", then 10.
+
+        console.log([10] == 10); // true
+
+
+        //? 12. [10] === 10
+
+        // console.log([10] === 10); // false
+
+
+        //? 13. [10] == "10"
+
+        // [10] becomes "10".
+
+        console.log([10] == "10"); // true
+
+
+        //? 14. [10] === "10"
+
+        // console.log([10] === "10"); // false
+
+
+        //? 15. [1,2] == "1,2"
+
+        console.log([1,2] == "1,2"); // true
+
+
+        //? 16. [1,2] == 12
+
+        // [1,2] becomes "1,2".
+        // "1,2" cannot be converted into a valid number.
+
+        console.log([1,2] == 12); // false
+
+
+        //? 17. [null] == 0
+
+        // [null] becomes "" and then 0.
+
+        console.log([null] == 0); // true
+
+
+        //? 18. [undefined] == 0
+
+        // [undefined] becomes "" and then 0.
+
+        console.log([undefined] == 0); // true
+
+
+        //! 3. ARRAY COMPARISON WITH ARRAY
+
+        //? 19. [] == []
+
+        // Different array references.
+
+        console.log([] == []); // false
+
+
+        //? 20. [] === []
+
+        // console.log([] === []); // false
+
+
+        //? 21. [10] == [10]
+
+        console.log([10] == [10]); // false
+
+
+        //? 22. [10] === [10]
+
+        // console.log([10] === [10]); // false
+
+
+        //? 23. let a = []; let b = a;
+
+        // Both variables refer to the same array.
+
+        let a = [];
+        let b = a;
+
+        console.log(a == b); // true
+        console.log(a === b); // true
+
+
+        //! 4. OBJECT COMPARISON
+
+        //? 24. {} == {}
+
+        // Different object references.
+
+        console.log({} == {}); // false
+
+
+        //? 25. {} === {}
+
+        // console.log({} === {}); // false
+
+
+        //? 26. Same Object Reference
+
+        let obj1 = { name: "Amol" };
+        let obj2 = obj1;
+
+        console.log(obj1 == obj2); // true
+        console.log(obj1 === obj2); // true
+
+
+        //? 27. Object == String
+
+        console.log({} == "[object Object]"); // true
+
+
+        //? 28. Object === String
+
+        // console.log({} === "[object Object]"); // false
+
+
+        //! 5. NULL AND UNDEFINED COMPARISON
+
+        //? 29. null == undefined
+
+        console.log(null == undefined); // true
+
+
+        //? 30. null === undefined
+
+        console.log(null === undefined); // false
+
+
+        //? 31. null == 0
+
+        console.log(null == 0); // false
+
+
+        //? 32. null === 0
+
+        console.log(null === 0); // false
+
+
+        //? 33. undefined == 0
+
+        console.log(undefined == 0); // false
+
+
+        //? 34. undefined == false
+
+        console.log(undefined == false); // false
+
+
+        //? 35. null == false
+
+        console.log(null == false); // false
+
+
+        //! 6. BOOLEAN COMPARISON
+
+        //? 36. true == 1
+
+        console.log(true == 1); // true
+
+
+        //? 37. true === 1
+
+        console.log(true === 1); // false
+
+
+        //? 38. false == 0
+
+        console.log(false == 0); // true
+
+
+        //? 39. false === 0
+
+        console.log(false === 0); // false
+
+
+        //? 40. true == "true"
+
+        // "true" cannot be converted into the number 1.
+
+        console.log(true == "true"); // false
+
+
+        //? 41. true == "1"
+
+        console.log(true == "1"); // true
+
+
+        //? 42. false == ""
+
+        console.log(false == ""); // true
+
+
+        //? 43. false == "0"
+
+        console.log(false == "0"); // true
+
+
+        //! 7. STRING AND NUMBER COMPARISON
+
+        //? 44. "10" == 10
+
+        console.log("10" == 10); // true
+
+
+        //? 45. "10" === 10
+
+        console.log("10" === 10); // false
+
+
+        //? 46. "10" != 10
+
+        console.log("10" != 10); // false
+
+
+        //? 47. "10" !== 10
+
+        console.log("10" !== 10); // true
+
+
+        //? 48. " " == 0
+
+        console.log(" " == 0); // true
+
+
+        //? 49. "" == 0
+
+        console.log("" == 0); // true
+
+
+        //? 50. "10" == true
+
+        console.log("10" == true); // false
+
+
+        //! 8. CONFUSING COMBINED EXPRESSIONS
+
+        //? 51. [] == ![]
+
+        // [] is truthy.
+        // ![] becomes false.
+        // [] becomes 0 and false becomes 0.
+
+        console.log([] == ![]); // true
+
+
+        //? 52. [] === ![]
+
+        // console.log([] === ![]); // false
+
+
+        //? 53. [] + [] == ""
+
+        console.log([] + [] == ""); // true
+
+
+        //? 54. [] + [] === ""
+
+        console.log([] + [] === ""); // true
+
+
+        //? 55. [] + {} == "[object Object]"
+
+        console.log([] + {} == "[object Object]"); // true
+
+
+        //? 56. ![] == false
+
+        console.log(![] == false); // true
+
+
+        //? 57. !![] == true
+
+        console.log(!![] == true); // true
+
+
+        //? 58. !!{} === true
+
+        console.log(!!{} === true); // true
+
+
+        //? 59. [] == !null
+
+        // !null becomes true.
+        // [] becomes 0 and true becomes 1.
+
+        console.log([] == !null); // false
+
+
+        //? 60. [0] == false
+
+        // [0] becomes "0", then 0.
+        // false becomes 0.
+
+        console.log([0] == false); // true
+
+
+    </script>
+
+</body>
+
+</html>
