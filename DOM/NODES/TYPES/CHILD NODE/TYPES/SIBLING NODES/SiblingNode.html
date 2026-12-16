@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h1>Heading</h1>
+      <p>Paragraph</p>
+      <button>Click Me</button>
+    </div>
+
+    <script>
+        const paragraph  = document.querySelector("p");
+    
+        console.log("previousSibling: ", paragraph.previousSibling);
+        console.log("nextSibling: ", paragraph.nextSibling);
+        paragraph.previousSibling.textContent = "This is the previous sibling";
+        paragraph.nextSibling.textContent = "This is the next sibling";
+    </script>
+  </body>
+</html>
